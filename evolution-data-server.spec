@@ -14,7 +14,7 @@ Summary:	Evolution data server
 Summary(pl.UTF-8):	Serwer danych Evolution
 Name:		evolution-data-server
 Version:	3.56.2
-Release:	4
+Release:	5
 License:	LGPL v2+
 Group:		X11/Libraries
 Source0:	https://download.gnome.org/sources/evolution-data-server/3.56/%{name}-%{version}.tar.xz
@@ -354,45 +354,45 @@ fi
 %attr(755,root,root) %{_libexecdir}/%{name}/evolution-oauth2-handler
 %attr(755,root,root) %{_libexecdir}/%{name}/list-sources
 %dir %{_libdir}/%{name}/addressbook-backends
-%attr(755,root,root) %{_libdir}/%{name}/addressbook-backends/libebookbackendfile.so
-%attr(755,root,root) %{_libdir}/%{name}/addressbook-backends/libebookbackendcarddav.so
+%{_libdir}/%{name}/addressbook-backends/libebookbackendfile.so
+%{_libdir}/%{name}/addressbook-backends/libebookbackendcarddav.so
 %dir %{_libdir}/%{name}/calendar-backends
-%attr(755,root,root) %{_libdir}/%{name}/calendar-backends/libecalbackendcaldav.so
-%attr(755,root,root) %{_libdir}/%{name}/calendar-backends/libecalbackendcontacts.so
-%attr(755,root,root) %{_libdir}/%{name}/calendar-backends/libecalbackendfile.so
-%attr(755,root,root) %{_libdir}/%{name}/calendar-backends/libecalbackendgtasks.so
-%attr(755,root,root) %{_libdir}/%{name}/calendar-backends/libecalbackendhttp.so
-%attr(755,root,root) %{_libdir}/%{name}/calendar-backends/libecalbackendweather.so
-%attr(755,root,root) %{_libdir}/%{name}/calendar-backends/libecalbackendwebdavnotes.so
+%{_libdir}/%{name}/calendar-backends/libecalbackendcaldav.so
+%{_libdir}/%{name}/calendar-backends/libecalbackendcontacts.so
+%{_libdir}/%{name}/calendar-backends/libecalbackendfile.so
+%{_libdir}/%{name}/calendar-backends/libecalbackendgtasks.so
+%{_libdir}/%{name}/calendar-backends/libecalbackendhttp.so
+%{_libdir}/%{name}/calendar-backends/libecalbackendweather.so
+%{_libdir}/%{name}/calendar-backends/libecalbackendwebdavnotes.so
 %dir %{_libdir}/%{name}/camel-providers
-%attr(755,root,root) %{_libdir}/%{name}/camel-providers/libcamelimapx.so
+%{_libdir}/%{name}/camel-providers/libcamelimapx.so
 %{_libdir}/%{name}/camel-providers/libcamelimapx.urls
-%attr(755,root,root) %{_libdir}/%{name}/camel-providers/libcamellocal.so
+%{_libdir}/%{name}/camel-providers/libcamellocal.so
 %{_libdir}/%{name}/camel-providers/libcamellocal.urls
-%attr(755,root,root) %{_libdir}/%{name}/camel-providers/libcamelnntp.so
+%{_libdir}/%{name}/camel-providers/libcamelnntp.so
 %{_libdir}/%{name}/camel-providers/libcamelnntp.urls
-%attr(755,root,root) %{_libdir}/%{name}/camel-providers/libcamelpop3.so
+%{_libdir}/%{name}/camel-providers/libcamelpop3.so
 %{_libdir}/%{name}/camel-providers/libcamelpop3.urls
-%attr(755,root,root) %{_libdir}/%{name}/camel-providers/libcamelsendmail.so
+%{_libdir}/%{name}/camel-providers/libcamelsendmail.so
 %{_libdir}/%{name}/camel-providers/libcamelsendmail.urls
-%attr(755,root,root) %{_libdir}/%{name}/camel-providers/libcamelsmtp.so
+%{_libdir}/%{name}/camel-providers/libcamelsmtp.so
 %{_libdir}/%{name}/camel-providers/libcamelsmtp.urls
 %dir %{_libdir}/%{name}/credential-modules
 %if %{with goa}
-%attr(755,root,root) %{_libdir}/%{name}/credential-modules/module-credentials-goa.so
+%{_libdir}/%{name}/credential-modules/module-credentials-goa.so
 %endif
 %dir %{_libdir}/evolution-data-server/registry-modules
-%attr(755,root,root) %{_libdir}/evolution-data-server/registry-modules/module-cache-reaper.so
+%{_libdir}/evolution-data-server/registry-modules/module-cache-reaper.so
 %if %{with goa}
-%attr(755,root,root) %{_libdir}/evolution-data-server/registry-modules/module-gnome-online-accounts.so
+%{_libdir}/evolution-data-server/registry-modules/module-gnome-online-accounts.so
 %endif
-%attr(755,root,root) %{_libdir}/evolution-data-server/registry-modules/module-google-backend.so
-%attr(755,root,root) %{_libdir}/evolution-data-server/registry-modules/module-oauth2-services.so
-%attr(755,root,root) %{_libdir}/evolution-data-server/registry-modules/module-outlook-backend.so
-%attr(755,root,root) %{_libdir}/evolution-data-server/registry-modules/module-secret-monitor.so
-%attr(755,root,root) %{_libdir}/evolution-data-server/registry-modules/module-trust-prompt.so
-%attr(755,root,root) %{_libdir}/evolution-data-server/registry-modules/module-webdav-backend.so
-%attr(755,root,root) %{_libdir}/evolution-data-server/registry-modules/module-yahoo-backend.so
+%{_libdir}/evolution-data-server/registry-modules/module-google-backend.so
+%{_libdir}/evolution-data-server/registry-modules/module-oauth2-services.so
+%{_libdir}/evolution-data-server/registry-modules/module-outlook-backend.so
+%{_libdir}/evolution-data-server/registry-modules/module-secret-monitor.so
+%{_libdir}/evolution-data-server/registry-modules/module-trust-prompt.so
+%{_libdir}/evolution-data-server/registry-modules/module-webdav-backend.so
+%{_libdir}/evolution-data-server/registry-modules/module-yahoo-backend.so
 %dir %{_datadir}/evolution-data-server
 %{_datadir}/evolution-data-server/icons
 
@@ -424,7 +424,7 @@ fi
 %if %{with ldap}
 %files ldap
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/%{name}/addressbook-backends/libebookbackendldap.so
+%{_libdir}/%{name}/addressbook-backends/libebookbackendldap.so
 %{_datadir}/%{name}/evolutionperson.schema
 %endif
 
@@ -434,24 +434,24 @@ fi
 
 %files libs
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libcamel-%{apiver}.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libcamel-%{apiver}.so.64
-%attr(755,root,root) %{_libdir}/libebackend-%{apiver}.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libebackend-%{apiver}.so.11
-%attr(755,root,root) %{_libdir}/libebook-%{apiver}.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libebook-%{apiver}.so.21
-%attr(755,root,root) %{_libdir}/libebook-contacts-%{apiver}.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libebook-contacts-%{apiver}.so.4
-%attr(755,root,root) %{_libdir}/libecal-%{cal_apiver}.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libecal-%{cal_apiver}.so.3
-%attr(755,root,root) %{_libdir}/libedata-book-%{apiver}.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libedata-book-%{apiver}.so.27
-%attr(755,root,root) %{_libdir}/libedata-cal-%{cal_apiver}.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libedata-cal-%{cal_apiver}.so.2
-%attr(755,root,root) %{_libdir}/libedataserver-%{apiver}.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libedataserver-%{apiver}.so.27
+%{_libdir}/libcamel-%{apiver}.so.*.*.*
+%ghost %{_libdir}/libcamel-%{apiver}.so.64
+%{_libdir}/libebackend-%{apiver}.so.*.*.*
+%ghost %{_libdir}/libebackend-%{apiver}.so.11
+%{_libdir}/libebook-%{apiver}.so.*.*.*
+%ghost %{_libdir}/libebook-%{apiver}.so.21
+%{_libdir}/libebook-contacts-%{apiver}.so.*.*.*
+%ghost %{_libdir}/libebook-contacts-%{apiver}.so.4
+%{_libdir}/libecal-%{cal_apiver}.so.*.*.*
+%ghost %{_libdir}/libecal-%{cal_apiver}.so.3
+%{_libdir}/libedata-book-%{apiver}.so.*.*.*
+%ghost %{_libdir}/libedata-book-%{apiver}.so.27
+%{_libdir}/libedata-cal-%{cal_apiver}.so.*.*.*
+%ghost %{_libdir}/libedata-cal-%{cal_apiver}.so.2
+%{_libdir}/libedataserver-%{apiver}.so.*.*.*
+%ghost %{_libdir}/libedataserver-%{apiver}.so.27
 %dir %{_libdir}/%{name}
-%attr(755,root,root) %{_libdir}/%{name}/libedbus-private.so
+%{_libdir}/%{name}/libedbus-private.so
 %{_libdir}/girepository-1.0/Camel-1.2.typelib
 %{_libdir}/girepository-1.0/EBackend-%{apiver}.typelib
 %{_libdir}/girepository-1.0/EBook-%{apiver}.typelib
@@ -463,14 +463,14 @@ fi
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libcamel-%{apiver}.so
-%attr(755,root,root) %{_libdir}/libebackend-%{apiver}.so
-%attr(755,root,root) %{_libdir}/libebook-%{apiver}.so
-%attr(755,root,root) %{_libdir}/libebook-contacts-%{apiver}.so
-%attr(755,root,root) %{_libdir}/libecal-%{cal_apiver}.so
-%attr(755,root,root) %{_libdir}/libedata-book-%{apiver}.so
-%attr(755,root,root) %{_libdir}/libedata-cal-%{cal_apiver}.so
-%attr(755,root,root) %{_libdir}/libedataserver-%{apiver}.so
+%{_libdir}/libcamel-%{apiver}.so
+%{_libdir}/libebackend-%{apiver}.so
+%{_libdir}/libebook-%{apiver}.so
+%{_libdir}/libebook-contacts-%{apiver}.so
+%{_libdir}/libecal-%{cal_apiver}.so
+%{_libdir}/libedata-book-%{apiver}.so
+%{_libdir}/libedata-cal-%{cal_apiver}.so
+%{_libdir}/libedataserver-%{apiver}.so
 %dir %{_includedir}/evolution-data-server
 %{_includedir}/evolution-data-server/camel
 %{_includedir}/evolution-data-server/libebackend
@@ -528,13 +528,13 @@ fi
 
 %files gtk3-libs
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libedataserverui-%{apiver}.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libedataserverui-%{apiver}.so.4
+%{_libdir}/libedataserverui-%{apiver}.so.*.*.*
+%ghost %{_libdir}/libedataserverui-%{apiver}.so.4
 %{_libdir}/girepository-1.0/EDataServerUI-%{apiver}.typelib
 
 %files gtk3-devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libedataserverui-%{apiver}.so
+%{_libdir}/libedataserverui-%{apiver}.so
 %{_includedir}/evolution-data-server/libedataserverui
 %{_datadir}/gir-1.0/EDataServerUI-%{apiver}.gir
 %{_pkgconfigdir}/libedataserverui-%{apiver}.pc
@@ -548,13 +548,13 @@ fi
 
 %files gtk4-libs
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libedataserverui4-%{ui4_apiver}.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libedataserverui4-%{ui4_apiver}.so.0
+%{_libdir}/libedataserverui4-%{ui4_apiver}.so.*.*.*
+%ghost %{_libdir}/libedataserverui4-%{ui4_apiver}.so.0
 %{_libdir}/girepository-1.0/EDataServerUI4-%{ui4_apiver}.typelib
 
 %files gtk4-devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libedataserverui4-%{ui4_apiver}.so
+%{_libdir}/libedataserverui4-%{ui4_apiver}.so
 %{_datadir}/gir-1.0/EDataServerUI4-%{ui4_apiver}.gir
 %{_includedir}/evolution-data-server/libedataserverui4
 %{_pkgconfigdir}/libedataserverui4-%{ui4_apiver}.pc
