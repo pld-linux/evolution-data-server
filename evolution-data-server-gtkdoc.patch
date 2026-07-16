@@ -12,9 +12,9 @@
  
  	set(_filedeps)
  	set(_srcdirs)
---- evolution-data-server-3.34.1/src/calendar/libecal/e-cal-time-util.h.orig	2019-10-07 09:13:09.000000000 +0200
-+++ evolution-data-server-3.34.1/src/calendar/libecal/e-cal-time-util.h	2019-10-15 19:53:28.748288143 +0200
-@@ -150,14 +150,11 @@
+--- evolution-data-server-3.60.2/src/calendar/libecal/e-cal-time-util.h.orig	2026-05-22 05:50:16.000000000 +0200
++++ evolution-data-server-3.60.2/src/calendar/libecal/e-cal-time-util.h	2026-07-16 17:57:59.874171226 +0200
+@@ -151,14 +151,11 @@ void		time_to_gdate_with_zone	(GDate *da
   * struct tm manipulation
   **************************************************************************/
  
@@ -30,5 +30,5 @@
 -					(struct tm *tm,
 +ICalTime *	e_cal_util_tm_to_icaltime (struct tm *tm,
  					 gboolean is_date);
+ /* other utilities  */
  
- G_END_DECLS

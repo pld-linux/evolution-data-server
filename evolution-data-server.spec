@@ -13,12 +13,12 @@
 Summary:	Evolution data server
 Summary(pl.UTF-8):	Serwer danych Evolution
 Name:		evolution-data-server
-Version:	3.56.2
-Release:	5
+Version:	3.60.2
+Release:	1
 License:	LGPL v2+
 Group:		X11/Libraries
-Source0:	https://download.gnome.org/sources/evolution-data-server/3.56/%{name}-%{version}.tar.xz
-# Source0-md5:	e946e30d6d458fa67f63cec1d3b15212
+Source0:	https://download.gnome.org/sources/evolution-data-server/3.60/%{name}-%{version}.tar.xz
+# Source0-md5:	933c4804d9d2ba99f93fc26005282a3f
 Patch0:		%{name}-gtkdoc.patch
 URL:		https://gitlab.gnome.org/GNOME/evolution/-/wikis/home
 BuildRequires:	cmake >= 3.15
@@ -342,7 +342,6 @@ fi
 %attr(755,root,root) %{_libexecdir}/evolution-addressbook-factory
 %attr(755,root,root) %{_libexecdir}/evolution-calendar-factory-subprocess
 %attr(755,root,root) %{_libexecdir}/evolution-calendar-factory
-%attr(755,root,root) %{_libexecdir}/evolution-scan-gconf-tree-xml
 %attr(755,root,root) %{_libexecdir}/evolution-source-registry
 %attr(755,root,root) %{_libexecdir}/evolution-user-prompter
 %if "%{_libexecdir}" != "%{_libdir}"
@@ -397,6 +396,7 @@ fi
 %{_datadir}/evolution-data-server/icons
 
 %{systemduserunitdir}/evolution-addressbook-factory.service
+%{systemduserunitdir}/evolution-alarm-notify.service
 %{systemduserunitdir}/evolution-calendar-factory.service
 %{systemduserunitdir}/evolution-source-registry.service
 %{systemduserunitdir}/evolution-user-prompter.service
@@ -435,13 +435,13 @@ fi
 %files libs
 %defattr(644,root,root,755)
 %{_libdir}/libcamel-%{apiver}.so.*.*.*
-%ghost %{_libdir}/libcamel-%{apiver}.so.64
+%ghost %{_libdir}/libcamel-%{apiver}.so.67
 %{_libdir}/libebackend-%{apiver}.so.*.*.*
 %ghost %{_libdir}/libebackend-%{apiver}.so.11
 %{_libdir}/libebook-%{apiver}.so.*.*.*
 %ghost %{_libdir}/libebook-%{apiver}.so.21
 %{_libdir}/libebook-contacts-%{apiver}.so.*.*.*
-%ghost %{_libdir}/libebook-contacts-%{apiver}.so.4
+%ghost %{_libdir}/libebook-contacts-%{apiver}.so.5
 %{_libdir}/libecal-%{cal_apiver}.so.*.*.*
 %ghost %{_libdir}/libecal-%{cal_apiver}.so.3
 %{_libdir}/libedata-book-%{apiver}.so.*.*.*
