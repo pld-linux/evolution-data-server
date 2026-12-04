@@ -13,16 +13,16 @@
 Summary:	Evolution data server
 Summary(pl.UTF-8):	Serwer danych Evolution
 Name:		evolution-data-server
-Version:	3.60.2
+Version:	3.62.2
 Release:	1
 License:	LGPL v2+
 Group:		X11/Libraries
-Source0:	https://download.gnome.org/sources/evolution-data-server/3.60/%{name}-%{version}.tar.xz
-# Source0-md5:	933c4804d9d2ba99f93fc26005282a3f
+Source0:	https://download.gnome.org/sources/evolution-data-server/3.62/%{name}-%{version}.tar.xz
+# Source0-md5:	1e1fb669c3e9bf94c9ead1b28eb7d6e9
 Patch0:		%{name}-gtkdoc.patch
 URL:		https://gitlab.gnome.org/GNOME/evolution/-/wikis/home
 BuildRequires:	cmake >= 3.15
-BuildRequires:	db-devel
+BuildRequires:	db-devel >= 4
 BuildRequires:	docbook-dtd412-xml
 BuildRequires:	gettext-tools >= 0.18.1
 BuildRequires:	glib2-devel >= 1:2.68
@@ -56,7 +56,7 @@ BuildRequires:	nss-devel >= 3
 %{?with_ldap:BuildRequires:	openldap-devel >= 2.4.6}
 BuildRequires:	pkgconfig
 BuildRequires:	rpm-build >= 4.6
-BuildRequires:	rpmbuild(macros) >= 1.752
+BuildRequires:	rpmbuild(macros) >= 2.047
 BuildRequires:	sqlite3-devel >= 3.7.17
 BuildRequires:	tar >= 1:1.22
 %{?with_vala:BuildRequires:	vala >= 2:0.22.0}
@@ -66,13 +66,13 @@ BuildRequires:	vala-libgdata >= 0.15.1
 BuildRequires:	xz
 BuildRequires:	zlib-devel
 Requires(post,postun):	glib2 >= 1:2.68
-Requires:	%{name}-gtk3-libs = %{version}-%{release}
-Requires:	%{name}-libs = %{version}-%{release}
-%{?with_goa:Requires:	gnome-online-accounts-libs >= 3.8.0}
-Requires:	gtk+3 >= 3.20
-Requires:	gtk4 >= 4.4
-Requires:	libgdata >= 0.15.1
-Requires:	libgweather4 >= 4
+Requires:	%{name}-gtk3-libs%{?_isa} = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+%{?with_goa:Requires:	gnome-online-accounts-libs%{?_isa} >= 3.8.0}
+Requires:	gtk+3%{?_isa} >= 3.20
+Requires:	gtk4%{?_isa} >= 4.4
+Requires:	libgdata%{?_isa} >= 0.15.1
+Requires:	libgweather4%{?_isa} >= 4
 Obsoletes:	evolution-data-server-uoa < 3.32
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -88,7 +88,7 @@ Serwer danych Evolution dla kalendarza i książki adresowej.
 Summary:	LDAP support for Evolution data server
 Summary(pl.UTF-8):	Obsługa LDAP dla serwera danych Evolution
 Group:		Libraries
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description ldap
 LDAP support for Evolution data server (address book backend module).
@@ -115,15 +115,15 @@ Ten pakiet zawiera evolutionperson.schema dla serwera OpenLDAP.
 Summary:	Evolution Data Server library
 Summary(pl.UTF-8):	Biblioteka Evolution Data Server
 Group:		X11/Libraries
-Requires:	glib2 >= 1:2.68
-Requires:	gtk4 >= 4.4
-Requires:	gtk-webkit6 >= 2.40.0
-Requires:	json-glib >= 1.0.4
-Requires:	libical-glib >= 3.0.7
-Requires:	libsecret >= 0.5
-Requires:	libsoup3 >= 3.1.1
-Requires:	libxml2 >= 1:2.6.31
-Requires:	sqlite3 >= 3.7.17
+Requires:	glib2%{?_isa} >= 1:2.68
+Requires:	gtk4%{?_isa} >= 4.4
+Requires:	gtk-webkit6%{?_isa} >= 2.40.0
+Requires:	json-glib%{?_isa} >= 1.0.4
+Requires:	libical-glib%{?_isa} >= 3.0.7
+Requires:	libsecret%{?_isa} >= 0.5
+Requires:	libsoup3%{?_isa} >= 3.1.1
+Requires:	libxml2%{?_isa} >= 1:2.6.31
+Requires:	sqlite3%{?_isa} >= 3.7.17
 Obsoletes:	evolution-data-server-static < 3.24
 
 %description libs
@@ -136,18 +136,18 @@ Ten pakiet zawiera bibliotekę Evolution Data Server.
 Summary:	Evolution data server development files
 Summary(pl.UTF-8):	Pliki programistyczne serwera danych evolution
 Group:		X11/Development/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	glib2-devel >= 1:2.68
-Requires:	gtk4-devel >= 4.4
-%{?with_kerberos5:Requires:	heimdal-devel}
-Requires:	libgdata-devel >= 0.15.1
-Requires:	libical-glib-devel >= 3.0.7
-Requires:	libsecret-devel >= 0.5
-Requires:	libsoup3-devel >= 3.1.1
-Requires:	libxml2-devel >= 1:2.6.31
-Requires:	nspr-devel >= 4
-Requires:	nss-devel >= 3
-Requires:	sqlite3-devel >= 3.7.17
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.68
+Requires:	gtk4-devel%{?_isa} >= 4.4
+%{?with_kerberos5:Requires:	heimdal-devel%{?_isa}}
+Requires:	libgdata-devel%{?_isa} >= 0.15.1
+Requires:	libical-glib-devel%{?_isa} >= 3.0.7
+Requires:	libsecret-devel%{?_isa} >= 0.5
+Requires:	libsoup3-devel%{?_isa} >= 3.1.1
+Requires:	libxml2-devel%{?_isa} >= 1:2.6.31
+Requires:	nspr-devel%{?_isa} >= 4
+Requires:	nss-devel%{?_isa} >= 3
+Requires:	sqlite3-devel%{?_isa} >= 3.7.17
 
 %description devel
 This package contains the files necessary to develop applications
@@ -188,9 +188,9 @@ API serwera danych Evolution dla języka Vala.
 Summary:	Evolution data server GTK+ 3 UI library
 Summary(pl.UTF-8):	Biblioteka interfejsu użytkownika GTK+ 3 serwera danych Evolution
 Group:		X11/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	gtk+3 >= 3.20
-Requires:	gtk-webkit4.1 >= 2.34.0
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	gtk+3%{?_isa} >= 3.20
+Requires:	gtk-webkit4.1%{?_isa} >= 2.34.0
 
 %description gtk3-libs
 Evolution data server GTK+ 3 UI library.
@@ -202,9 +202,9 @@ Biblioteka interfejsu użytkownika GTK+ 3 serwera danych Evolution.
 Summary:	Header files for Evolution data server GTK+ 3 UI library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki interfejsu użytkownika GTK+ 3 serwera danych Evolution
 Group:		X11/Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
-Requires:	%{name}-gtk3-libs = %{version}-%{release}
-Requires:	gtk+3-devel >= 3.20
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
+Requires:	%{name}-gtk3-libs%{?_isa} = %{version}-%{release}
+Requires:	gtk+3-devel%{?_isa} >= 3.20
 
 %description gtk3-devel
 Header files for Evolution data server GTK+ 3 UI library.
@@ -232,9 +232,9 @@ danych Evolution.
 Summary:	Evolution data server GTK 4 UI library
 Summary(pl.UTF-8):	Biblioteka interfejsu użytkownika GTK 4 serwera danych Evolution
 Group:		X11/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	gtk4 >= 4.4
-Requires:	gtk-webkit6 >= 2.40.0
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	gtk4%{?_isa} >= 4.4
+Requires:	gtk-webkit6%{?_isa} >= 2.40.0
 
 %description gtk4-libs
 Evolution data server GTK 4 UI library.
@@ -246,9 +246,9 @@ Biblioteka interfejsu użytkownika GTK 4 serwera danych Evolution.
 Summary:	Header files for Evolution data server GTK 4 UI library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki interfejsu użytkownika GTK 4 serwera danych Evolution
 Group:		X11/Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
-Requires:	%{name}-gtk4-libs = %{version}-%{release}
-Requires:	gtk4-devel >= 4.4
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
+Requires:	%{name}-gtk4-libs%{?_isa} = %{version}-%{release}
+Requires:	gtk4-devel%{?_isa} >= 4.4
 
 %description gtk4-devel
 Header files for Evolution data server GTK 4 UI library.
@@ -279,14 +279,14 @@ danych Evolution.
 %build
 %cmake -B build \
 	-DLIBEXEC_INSTALL_DIR=%{_libexecdir} \
-	%{?with_kerberos5:-DWITH_KRB5=%{_prefix} -DWITH_KRB5_LIBS=%{_libdir}} \
-	%{cmake_on_off kerberos5 WITH_KRB5} \
-	%{cmake_on_off ldap WITH_OPENLDAP} \
-	%{cmake_on_off apidocs ENABLE_GTK_DOC} \
-	%{cmake_on_off vala ENABLE_VALA_BINDINGS} \
-	%{cmake_on_off goa ENABLE_GOA} \
-	-DENABLE_SCHEMAS_COMPILE=OFF \
+	-DENABLE_GOA=%{__ON_OFF goa} \
+	-DENABLE_GTK_DOC=%{__ON_OFF apidocs} \
 	-DENABLE_INTROSPECTION=ON \
+	-DENABLE_SCHEMAS_COMPILE=OFF \
+	-DENABLE_VALA_BINDINGS=%{__ON_OFF vala} \
+	-DWITH_KRB5=%{__ON_OFF kerberos5} \
+	-DWITH_KRB5_LIBS=%{_libdir} \
+	-DWITH_OPENLDAP=%{__ON_OFF ldap} \
 	%{?with_phonenumber:-DWITH_PHONENUMBER=ON}
 
 %{__make} -C build
@@ -334,7 +334,7 @@ fi
 
 %files -f %{name}.lang
 %defattr(644,root,root,755)
-%doc AUTHORS ChangeLog NEWS* README
+%doc AUTHORS ChangeLog MAINTAINERS NEWS README
 %attr(755,root,root) %{_libexecdir}/camel-gpg-photo-saver
 %attr(755,root,root) %{_libexecdir}/camel-index-control-%{apiver}
 %attr(755,root,root) %{_libexecdir}/camel-lock-helper-%{apiver}
@@ -435,7 +435,7 @@ fi
 %files libs
 %defattr(644,root,root,755)
 %{_libdir}/libcamel-%{apiver}.so.*.*.*
-%ghost %{_libdir}/libcamel-%{apiver}.so.67
+%ghost %{_libdir}/libcamel-%{apiver}.so.68
 %{_libdir}/libebackend-%{apiver}.so.*.*.*
 %ghost %{_libdir}/libebackend-%{apiver}.so.11
 %{_libdir}/libebook-%{apiver}.so.*.*.*
@@ -449,7 +449,7 @@ fi
 %{_libdir}/libedata-cal-%{cal_apiver}.so.*.*.*
 %ghost %{_libdir}/libedata-cal-%{cal_apiver}.so.2
 %{_libdir}/libedataserver-%{apiver}.so.*.*.*
-%ghost %{_libdir}/libedataserver-%{apiver}.so.27
+%ghost %{_libdir}/libedataserver-%{apiver}.so.28
 %dir %{_libdir}/%{name}
 %{_libdir}/%{name}/libedbus-private.so
 %{_libdir}/girepository-1.0/Camel-1.2.typelib
